@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little New Year Surprise ❤️</title>
+
+<style>
+:root {
+    --ruby: #8b001f;
+    --deep: #39000f;
+    --pink: #ffb6c8;
+    --cream: #fff4f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--cream);
+    background: radial-gradient(
+        circle at 50% 35%,
+        #bd1744 0,
+        #79001c 48%,
+        #32000d 100%
+    );
+    overflow-x: hidden;
+}
+
+/* PAGE DESIGN */
+
+.page {
+    min-height: 100vh;
+    display: none;
+    position: relative;
+    padding: 70px 22px 45px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.page.active {
+    display: flex;
+    animation: fade .65s ease;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* SIDE FLOWERS AND HEARTS */
+
+.decor {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: clamp(38px, 8vw, 110px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 2;
+    pointer-events: none;
+    font-size: clamp(22px, 3vw, 42px);
+    opacity: .78;
+    animation: float 5s ease-in-out infinite;
+}
+
+.decor.left {
+    left: 5px;
+}
+
+.decor.right {
+    right: 5px;
+    animation-delay: -2s;
+}
+
+.decor span {
+    filter: drop-shadow(0 0 9px #ff9ab3);
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-14px) rotate(8deg);
+    }
+}
+
+/* CARD */
+
+.card {
+    width: min(760px, 90vw);
+    padding: clamp(25px, 5vw, 55px);
+    border: 1px solid #ffb2c866;
+    border-radius: 28px;
+    background: #3d001b80;
+    box-shadow: 0 20px 70px #21000b88;
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    font-size: clamp(2.3rem, 7vw, 5rem);
+    margin: 0 0 18px;
+    color: #ffe2e9;
+    text-shadow: 0 4px 22px #ff6c91;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    margin: 0 0 18px;
+}
+
+p {
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    line-height: 1.7;
+}
+
+/* BUTTONS */
+
+button {
+    font-family: inherit;
+    font-size: 1.1rem;
+    color: #65001b;
+    background: linear-gradient(135deg, #ffe1e8, #ff9eb8);
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 30px;
+    margin: 10px;
+    cursor: pointer;
+    box-shadow: 0 7px 22px #18000955;
+    transition: transform .25s, box-shadow .25s;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 10px 28px #ff9eb866;
+}
+
+button.secondary {
+    color: #fff0f4;
+    background: #780026;
+    border: 1px solid #ffb6c8;
+}
+
+.back {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    padding: 10px 19px;
+    font-size: .95rem;
+}
+
+/* GIFT BOX */
+
+.box-wrap {
+    margin: 28px auto 5px;
+    width: 190px;
+    height: 160px;
+    position: relative;
+    cursor: pointer;
+    animation: bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.gift {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 170px;
+    height: 112px;
+    background: linear-gradient(120deg, #ffb3c6, #d82a58);
+    border-radius: 9px 9px 15px 15px;
+    box-shadow: 0 15px 30px #1c000b88;
+}
+
+.gift:before {
+    content: '';
+    position: absolute;
+    left: 70px;
+    top: 0;
+    width: 30px;
+    height: 100%;
+    background: #ffe3a5;
+}
+
+.lid {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    width: 190px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #ffcad7, #f35b83);
+    z-index: 2;
+    transition: transform .7s;
+}
+
+.lid:before {
+    content: '';
+    position: absolute;
+    left: 80px;
+    top: -22px;
+    width: 30px;
+    height: 55px;
+    border: 9px solid #ffe3a5;
+    border-radius: 50% 50% 0 50%;
+    transform: rotate(20deg);
+}
+
+.box-wrap.open .lid {
+    transform: translate(-15px, -65px) rotate(-18deg);
+}
+
+.box-label {
+    position: absolute;
+    bottom: -37px;
+    width: 100%;
+    font-size: 1.1rem;
+    color: #ffe2e9;
+}
+
+/* 2027 ANIMATION */
+
+.year {
+    font-size: clamp(5rem, 18vw, 12rem);
+    font-weight: bold;
+    letter-spacing: .06em;
+    color: #ffd3df;
+    text-shadow: 0 0 25px #ff8da9;
+    animation: yearGlow 2s infinite alternate;
+}
+
+@keyframes yearGlow {
+    to {
+        text-shadow: 0 0 40px #fff,
+        0 0 90px #ff4779;
+    }
+}
+
+.message {
+    min-height: 100px;
+    font-size: clamp(1.15rem, 3vw, 1.7rem);
+    line-height: 1.7;
+    color: #fff0f4;
+}
+
+/* NO BUTTON */
+
+.no-area {
+    height: 115px;
+    position: relative;
+    margin-top: 20px;
+}
+
+#noBtn {
+    position: absolute;
+    left: 55%;
+    top: 20px;
+    transition: left .25s, top .25s;
+}
+
+#yesBtn {
+    margin-top: 15px;
+}
+
+/* FLOATING HEARTS */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.hearts i {
+    position: absolute;
+    bottom: -50px;
+    font-style: normal;
+    animation: rise linear forwards;
+    opacity: .8;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.small {
+    font-size: .95rem;
+    opacity: .85;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDE DECORATIONS -->
+
+<div class="decor left">
+    <span>❤️</span>
+    <span>🌹</span>
+    <span>💐</span>
+    <span>💗</span>
+    <span>🌸</span>
+    <span>❤️</span>
+</div>
+
+<div class="decor right">
+    <span>🌷</span>
+    <span>💖</span>
+    <span>🌹</span>
+    <span>💕</span>
+    <span>🌺</span>
+    <span>❤️</span>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+
+<!-- PAGE 1: HOME -->
+
+<section class="page active" id="home">
+
+    <div class="card">
+
+        <h1>Happy New Year ✨</h1>
+
+        <p>
+            I made a little something for you…<br>
+            Choose your way in, beautiful. ❤️
+        </p>
+
+        <button onclick="show('ask')">
+            Surprise 🎁
+        </button>
+
+        <button class="secondary" onclick="show('wish')">
+            Wish 💌
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 2: SURPRISE QUESTION -->
+
+<section class="page" id="ask">
+
+    <button class="back" onclick="show('home')">
+        ← Back
+    </button>
+
+    <div class="card">
+
+        <h2>Are you really ready for a surprise? 👀</h2>
+
+        <p>
+            Think carefully… it might make you smile. 💗
+        </p>
+
+        <button onclick="show('gift')">
+            Yes, I'm ready!
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 3: GIFT BOX -->
+
+<section class="page" id="gift">
+
+    <button class="back" onclick="show('ask')">
+        ← Back
+    </button>
+
+    <div class="card">
+
+        <h2>A little gift, just for you…</h2>
+
+        <p>Tap the box. Don't be shy! 🎀</p>
+
+        <div class="box-wrap"
+             id="giftBox"
+             onclick="openGift()">
+
+            <div class="lid"></div>
+
+            <div class="gift"></div>
+
+            <div class="box-label">
+                CLICK ME ✨
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 4: HAPPY NEW YEAR MESSAGE -->
+
+<section class="page" id="surprise">
+
+    <button class="back" onclick="show('gift')">
+        ← Back
+    </button>
+
+    <div class="card">
+
+        <div class="year">
+            2027
+        </div>
+
+        <div class="message" id="surpriseText"></div>
+
+        <p>
+            May this year bring you endless smiles,
+            beautiful moments, and all the love
+            your heart can hold. ❤️
+        </p>
+
+        <button onclick="show('home')">
+            One more time ↺
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 5: WISH QUESTION -->
+
+<section class="page" id="wish">
+
+    <button class="back" onclick="show('home')">
+        ← Back
+    </button>
+
+    <div class="card">
+
+        <h2>What's your wish? 💭</h2>
+
+        <p>
+            I think I already know… but let's see!
+        </p>
+
+        <button id="yesBtn" onclick="show('yes')">
+            I know, I'm your wish 😌❤️
+        </button>
+
+        <div class="no-area">
+
+            <button class="secondary"
+                    id="noBtn"
+                    onmouseenter="teaseNo()"
+                    onclick="teaseNo()">
+
+                No, I'm not 🙈
+
+            </button>
+
+        </div>
+
+        <p class="small" id="hint">
+            Choose wisely… 😉
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 6: YES RESPONSE -->
+
+<section class="page" id="yes">
+
+    <button class="back" onclick="show('wish')">
+        ← Back
+    </button>
+
+    <div class="card">
+
+        <h1>Called it! 😍</h1>
+
+        <p>
+            See? Even your heart knows the answer.
+            <br><br>
+            My wish is simple: more laughter,
+            more memories, and more beautiful
+            moments with you. ❤️
+        </p>
+
+        <button onclick="show('home')">
+            Back to the beginning 💗
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+const pages = [...document.querySelectorAll('.page')];
+
+function show(id) {
+
+    pages.forEach(p => {
+        p.classList.toggle('active', p.id === id);
+    });
+
+}
+
+
+/* OPEN GIFT BOX */
+
+function openGift() {
+
+    const box = document.getElementById('giftBox');
+
+    if (box.classList.contains('open')) return;
+
+    box.classList.add('open');
+
+    setTimeout(() => {
+
+        show('surprise');
+
+        typeMessage();
+
+    }, 750);
+
+}
+
+
+/* TYPING MESSAGE */
+
+const line =
+"You make ordinary days feel special. I hope 2027 gives you every reason to smile, every dream a chance to come true, and a thousand little moments that remind you how loved you are. Happy New Year, my favourite person! ❤️";
+
+let typing;
+
+function typeMessage() {
+
+    clearInterval(typing);
+
+    const el = document.getElementById('surpriseText');
+
+    el.textContent = '';
+
+    let i = 0;
+
+    typing = setInterval(() => {
+
+        el.textContent += line[i++];
+
+        if (i >= line.length) {
+            clearInterval(typing);
+        }
+
+    }, 48);
+
+}
+
+
+/* FUNNY NO BUTTON */
+
+let noCount = 0;
+
+const taunts = [
+
+    "Jhooti! 😏",
+
+    "Na na… main hi hoon tumhari wish! 💗",
+
+    "Soch lo phir se… 🤭",
+
+    "Moye moye! 😂"
+
+];
+
+function teaseNo() {
+
+    const b = document.getElementById('noBtn');
+
+    const area = document.querySelector('.no-area');
+
+    document.getElementById('hint').textContent =
+        taunts[Math.min(noCount, taunts.length - 1)];
+
+    noCount++;
+
+    const maxX = Math.max(
+        0,
+        area.clientWidth - b.offsetWidth
+    );
+
+    const maxY = Math.max(
+        0,
+        area.clientHeight - b.offsetHeight
+    );
+
+    b.style.left = Math.random() * maxX + 'px';
+
+    b.style.top = Math.random() * maxY + 'px';
+
+}
+
+
+/* FLOATING HEARTS AND FLOWERS */
+
+function floatHearts() {
+
+    const el = document.createElement('i');
+
+    el.textContent = [
+        '❤️',
+        '💗',
+        '🌹',
+        '🌸',
+        '💕'
+    ][Math.floor(Math.random() * 5)];
+
+    el.style.left = Math.random() * 100 + 'vw';
+
+    el.style.fontSize =
+        (16 + Math.random() * 25) + 'px';
+
+    el.style.animationDuration =
+        (5 + Math.random() * 5) + 's';
+
+    document.getElementById('hearts').appendChild(el);
+
+    setTimeout(() => el.remove(), 10000);
+
+}
+
+setInterval(floatHearts, 650);
+
+</script>
+
+</body>
+</html>
